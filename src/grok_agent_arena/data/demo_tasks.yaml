@@ -1,0 +1,222 @@
+# Original operations tasks for the offline demo and for live runs.
+# A pass means the reply satisfied the JSON contract. It is not a claim
+# that the model made the right business decision.
+
+name: Harbor desk
+description: >
+  Six short operations tasks: extract a ticket, triage an incident,
+  apply a refund policy, plan tool calls, build a constrained itinerary,
+  and choose a runbook. Written for this project, not taken from a
+  public benchmark.
+default_system: >
+  You are an operations assistant. Follow the requested JSON shape
+  exactly.
+default_temperature: 0
+tasks:
+  - id: ticket-extract
+    title: Extract a support ticket
+    category: extraction
+    difficulty: easy
+    prompt: |
+      Extract the support ticket below into JSON with customer_name,
+      order_id, product, request, and sentiment. Sentiment must be one
+      of calm, frustrated, angry, or neutral.
+
+      Ticket:
+      From: Mei Chen
+      Order: A1029
+      Product: Fieldbook 14
+      Message: The laptop was supposed to arrive on Tuesday. It is
+      Friday and tracking still says "label created". Please ship a
+      replacement, not a coupon.
+    schema:
+      type: object
+      additionalProperties: false
+      required: [customer_name, order_id, product, request, sentiment]
+      properties:
+        customer_name:
+          type: string
+        order_id:
+          type: string
+        product:
+          type: string
+        request:
+          type: string
+        sentiment:
+          type: string
+          enum: [calm, frustrated, angry, neutral]
+
+  - id: incident-triage
+    title: Triage a checkout incident
+    category: classification
+    difficulty: easy
+    prompt: |
+      Triage the incident note. Return JSON with severity
+      (low, medium, high, or critical), team (payments, api, or infra),
+      customer_impact (boolean), and a one-sentence summary.
+
+      Note:
+      03:14 UTC. Cards issued in the EU are failing at checkout with
+      HTTP 402 from the payments gateway. The error rate is 6.4% over
+      10 minutes. Product pages and search are healthy. On-call paged
+      the payments rotation.
+    schema:
+      type: object
+      additionalProperties: false
+      required: [severity, team, customer_impact, summary]
+      properties:
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        team:
+          type: string
+          enum: [payments, api, infra]
+        customer_impact:
+          type: boolean
+        summary:
+          type: string
+          minLength: 8
+
+  - id: refund-policy
+    title: Apply the refund policy
+    category: policy
+    difficulty: medium
+    prompt: |
+      Policy:
+      - Physical goods may be refunded within 30 days if unused.
+      - Digital downloads are not refundable once the file has been downloaded.
+      - Items that arrive damaged are always refunded.
+
+      Case:
+      A customer downloaded the "Harbor Lightroom presets" pack two days
+      ago and wants a refund because they changed their mind. The files
+      opened correctly.
+
+      Return JSON with eligible (boolean), reason, policy_clause, and
+      next_action (refund, deny, or escalate).
+    schema:
+      type: object
+      additionalProperties: false
+      required: [eligible, reason, policy_clause, next_action]
+      properties:
+        eligible:
+          type: boolean
+        reason:
+          type: string
+        policy_clause:
+          type: string
+        next_action:
+          type: string
+          enum: [refund, deny, escalate]
+
+  - id: tool-plan
+    title: Plan a calendar and email workflow
+    category: planning
+    difficulty: medium
+    prompt: |
+      You can call only these tools: contacts.lookup,
+      calendar.create_event, and email.send.
+      Plan a workflow for this request. Return JSON with a goal and an
+      ordered steps array of at least two steps. Each step has a tool
+      and an arguments object.
+
+      Request:
+      Find Priya Raman, put a 30-minute meeting on her calendar tomorrow
+      at 15:00 UTC titled "Q3 launch risks", and email her that agenda.
+    schema:
+      type: object
+      additionalProperties: false
+      required: [goal, steps]
+      properties:
+        goal:
+          type: string
+        steps:
+          type: array
+          minItems: 2
+          items:
+            type: object
+            additionalProperties: false
+            required: [tool, arguments]
+            properties:
+              tool:
+                type: string
+                enum: [contacts.lookup, calendar.create_event, email.send]
+              arguments:
+                type: object
+
+  - id: lisbon-itinerary
+    title: Plan a constrained Lisbon afternoon
+    category: planning
+    difficulty: hard
+    prompt: |
+      Plan a single afternoon in Lisbon for a vegetarian guest. The
+      budget is at most 180 USD. No taxis and no flights. Walk, metro,
+      or both.
+
+      Return JSON with city, budget_usd (a number), lunch, transit
+      (walk, metro, or walk+metro), and dietary_notes.
+    schema:
+      type: object
+      additionalProperties: false
+      required: [city, budget_usd, lunch, transit, dietary_notes]
+      properties:
+        city:
+          type: string
+        budget_usd:
+          type: number
+          maximum: 180
+        lunch:
+          type: string
+        transit:
+          type: string
+          enum: [walk, metro, walk+metro]
+        dietary_notes:
+          type: string
+
+  - id: runbook-trace
+    title: Choose a runbook and cite evidence
+    category: planning
+    difficulty: hard
+    prompt: |
+      Two runbooks are taped above the desk.
+
+      Runbook A, "Checkout 402s":
+      If the checkout error rate is above 2% and the status page blames
+      the card gateway, follow the payments on-call and pause retries.
+
+      Runbook B, "Search latency":
+      If search p95 is above 800 ms, scale the search pool. Do not touch
+      payments.
+
+      Situation:
+      Checkout error rate is 6.4%. Search p95 is 220 ms. The status page
+      says the card gateway is degraded.
+
+      Return JSON with goal, at least two steps (each with action and
+      observation), decision, and evidence (one or more short quotes).
+    schema:
+      type: object
+      additionalProperties: false
+      required: [goal, steps, decision, evidence]
+      properties:
+        goal:
+          type: string
+        steps:
+          type: array
+          minItems: 2
+          items:
+            type: object
+            additionalProperties: false
+            required: [action, observation]
+            properties:
+              action:
+                type: string
+              observation:
+                type: string
+        decision:
+          type: string
+        evidence:
+          type: array
+          minItems: 1
+          items:
+            type: string
