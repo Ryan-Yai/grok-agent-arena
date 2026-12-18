@@ -1,0 +1,21 @@
+# Sample USD rates per 1,000,000 tokens.
+#
+# grok-agent-arena does not fetch prices. These rows exist so the offline
+# demo can turn scripted token counts into a reproducible cost estimate.
+# They are not an xAI invoice. Replace them with the rates on your provider's
+# current price sheet before you use a cost figure for a real routing decision.
+
+currency: USD
+models:
+  grok-4:
+    input_per_million: 3.00
+    output_per_million: 15.00
+  grok-4-fast:
+    input_per_million: 0.20
+    output_per_million: 0.50
+  grok-3-mini:
+    input_per_million: 0.30
+    output_per_million: 0.50
+default:
+  input_per_million: 1.00
+  output_per_million: 4.00
