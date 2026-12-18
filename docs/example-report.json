@@ -1,0 +1,1018 @@
+{
+  "report_version": 1,
+  "project": "grok-agent-arena",
+  "project_version": "0.1.0",
+  "mode": "offline",
+  "command": "grok-arena demo --out runs/demo",
+  "generated_at": "2026-12-18T05:19:52+00:00",
+  "wall_time_ms": 3.8612759999523405,
+  "workers": 8,
+  "disclaimer": "Costs are estimates from the price table used for this run, not an invoice from xAI or any other provider. In an offline run, latency and token counts are scripted by the simulator. A pass means the reply satisfied the task's JSON contract, not that it was the best possible answer.",
+  "formula": "score(m) = w_quality * pass_rate(m) + w_cost * (lowest_cost / cost(m)) + w_latency * (lowest_latency / latency(m))",
+  "presets": {
+    "balanced": {
+      "quality": 0.6,
+      "cost": 0.25,
+      "latency": 0.15
+    },
+    "quality": {
+      "quality": 0.85,
+      "cost": 0.1,
+      "latency": 0.05
+    },
+    "frugal": {
+      "quality": 0.15,
+      "cost": 0.7,
+      "latency": 0.15
+    }
+  },
+  "suite": {
+    "name": "Harbor desk",
+    "description": "Six short operations tasks: extract a ticket, triage an incident, apply a refund policy, plan tool calls, build a constrained itinerary, and choose a runbook. Written for this project, not taken from a public benchmark.",
+    "task_count": 6
+  },
+  "models": [
+    "grok-4",
+    "grok-4-fast",
+    "grok-3-mini"
+  ],
+  "price_table": {
+    "currency": "USD",
+    "models": {
+      "grok-4": {
+        "input_per_million": 3.0,
+        "output_per_million": 15.0
+      },
+      "grok-4-fast": {
+        "input_per_million": 0.2,
+        "output_per_million": 0.5
+      },
+      "grok-3-mini": {
+        "input_per_million": 0.3,
+        "output_per_million": 0.5
+      }
+    },
+    "default": {
+      "input_per_million": 1.0,
+      "output_per_million": 4.0
+    }
+  },
+  "tasks": [
+    {
+      "id": "ticket-extract",
+      "title": "Extract a support ticket",
+      "category": "extraction",
+      "difficulty": "easy"
+    },
+    {
+      "id": "incident-triage",
+      "title": "Triage a checkout incident",
+      "category": "classification",
+      "difficulty": "easy"
+    },
+    {
+      "id": "refund-policy",
+      "title": "Apply the refund policy",
+      "category": "policy",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tool-plan",
+      "title": "Plan a calendar and email workflow",
+      "category": "planning",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lisbon-itinerary",
+      "title": "Plan a constrained Lisbon afternoon",
+      "category": "planning",
+      "difficulty": "hard"
+    },
+    {
+      "id": "runbook-trace",
+      "title": "Choose a runbook and cite evidence",
+      "category": "planning",
+      "difficulty": "hard"
+    }
+  ],
+  "trials": [
+    {
+      "task_id": "ticket-extract",
+      "task_title": "Extract a support ticket",
+      "category": "extraction",
+      "difficulty": "easy",
+      "model": "grok-4",
+      "latency_ms": 1680.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 640,
+      "completion_tokens": 180,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.00462,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"customer_name\": \"Mei Chen\",\n  \"order_id\": \"A1029\",\n  \"product\": \"Fieldbook 14\",\n  \"request\": \"Ship a replacement laptop\",\n  \"sentiment\": \"frustrated\"\n}"
+    },
+    {
+      "task_id": "ticket-extract",
+      "task_title": "Extract a support ticket",
+      "category": "extraction",
+      "difficulty": "easy",
+      "model": "grok-4-fast",
+      "latency_ms": 620.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 520,
+      "completion_tokens": 140,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000174,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "```json\n{\n  \"customer_name\": \"Mei Chen\",\n  \"order_id\": \"A1029\",\n  \"product\": \"Fieldbook 14\",\n  \"request\": \"Ship a replacement laptop\",\n  \"sentiment\": \"frustrated\"\n}\n```"
+    },
+    {
+      "task_id": "ticket-extract",
+      "task_title": "Extract a support ticket",
+      "category": "extraction",
+      "difficulty": "easy",
+      "model": "grok-3-mini",
+      "latency_ms": 410.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 400,
+      "completion_tokens": 90,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000165,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"customer_name\": \"Mei Chen\",\n  \"order_id\": \"A1029\",\n  \"product\": \"Fieldbook 14\",\n  \"request\": \"Ship a replacement laptop\",\n  \"sentiment\": \"frustrated\"\n}"
+    },
+    {
+      "task_id": "incident-triage",
+      "task_title": "Triage a checkout incident",
+      "category": "classification",
+      "difficulty": "easy",
+      "model": "grok-4",
+      "latency_ms": 1540.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 610,
+      "completion_tokens": 160,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.00423,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"severity\": \"high\",\n  \"team\": \"payments\",\n  \"customer_impact\": true,\n  \"summary\": \"EU card checkouts are failing because the card gateway is returning HTTP 402.\"\n}"
+    },
+    {
+      "task_id": "incident-triage",
+      "task_title": "Triage a checkout incident",
+      "category": "classification",
+      "difficulty": "easy",
+      "model": "grok-4-fast",
+      "latency_ms": 540.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 480,
+      "completion_tokens": 120,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000156,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"severity\": \"high\",\n  \"team\": \"payments\",\n  \"customer_impact\": true,\n  \"summary\": \"EU card checkouts are failing because the card gateway is returning HTTP 402.\"\n}"
+    },
+    {
+      "task_id": "incident-triage",
+      "task_title": "Triage a checkout incident",
+      "category": "classification",
+      "difficulty": "easy",
+      "model": "grok-3-mini",
+      "latency_ms": 360.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 380,
+      "completion_tokens": 80,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000154,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "Triage result:\n{\n  \"severity\": \"high\",\n  \"team\": \"payments\",\n  \"customer_impact\": true,\n  \"summary\": \"Card checkouts are failing at the payments gateway.\"\n}"
+    },
+    {
+      "task_id": "refund-policy",
+      "task_title": "Apply the refund policy",
+      "category": "policy",
+      "difficulty": "medium",
+      "model": "grok-4",
+      "latency_ms": 1920.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 820,
+      "completion_tokens": 210,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.00561,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"eligible\": false,\n  \"reason\": \"The digital pack was downloaded and opened, and the files were not damaged.\",\n  \"policy_clause\": \"Digital downloads are not refundable once the file has been downloaded.\",\n  \"next_action\": \"deny\"\n}"
+    },
+    {
+      "task_id": "refund-policy",
+      "task_title": "Apply the refund policy",
+      "category": "policy",
+      "difficulty": "medium",
+      "model": "grok-4-fast",
+      "latency_ms": 710.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 640,
+      "completion_tokens": 170,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000213,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"eligible\": false,\n  \"reason\": \"The presets were downloaded and opened, so the digital-download rule applies.\",\n  \"policy_clause\": \"Digital downloads are not refundable once the file has been downloaded.\",\n  \"next_action\": \"deny\"\n}"
+    },
+    {
+      "task_id": "refund-policy",
+      "task_title": "Apply the refund policy",
+      "category": "policy",
+      "difficulty": "medium",
+      "model": "grok-3-mini",
+      "latency_ms": 480.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 520,
+      "completion_tokens": 70,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000191,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": false,
+      "field_coverage": 0.75,
+      "passed": false,
+      "failure_reason": "'policy_clause' is a required property",
+      "error": null,
+      "response_text": "{\n  \"eligible\": false,\n  \"reason\": \"The presets were already downloaded and opened.\",\n  \"next_action\": \"deny\"\n}"
+    },
+    {
+      "task_id": "tool-plan",
+      "task_title": "Plan a calendar and email workflow",
+      "category": "planning",
+      "difficulty": "medium",
+      "model": "grok-4",
+      "latency_ms": 2140.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 900,
+      "completion_tokens": 320,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.0075,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"goal\": \"Schedule Priya Raman and email her the Q3 launch risks agenda.\",\n  \"steps\": [\n    {\"tool\": \"contacts.lookup\", \"arguments\": {\"name\": \"Priya Raman\"}},\n    {\n      \"tool\": \"calendar.create_event\",\n      \"arguments\": {\n        \"title\": \"Q3 launch risks\",\n        \"start\": \"2026-04-16T15:00:00Z\",\n        \"duration_minutes\": 30,\n        \"attendee\": \"Priya Raman\"\n      }\n    },\n    {\n      \"tool\": \"email.send\",\n      \"arguments\": {\n        \"to\": \"Priya Raman\",\n        \"subject\": \"Q3 launch risks\",\n        \"body\": \"Agenda: Q3 launch risks\"\n      }\n    }\n  ]\n}"
+    },
+    {
+      "task_id": "tool-plan",
+      "task_title": "Plan a calendar and email workflow",
+      "category": "planning",
+      "difficulty": "medium",
+      "model": "grok-4-fast",
+      "latency_ms": 860.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 700,
+      "completion_tokens": 240,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.00026,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"goal\": \"Book Priya Raman for 30 minutes and send the agenda.\",\n  \"steps\": [\n    {\"tool\": \"contacts.lookup\", \"arguments\": {\"name\": \"Priya Raman\"}},\n    {\n      \"tool\": \"calendar.create_event\",\n      \"arguments\": {\n        \"title\": \"Q3 launch risks\",\n        \"start\": \"2026-04-16T15:00:00Z\",\n        \"duration_minutes\": 30\n      }\n    },\n    {\n      \"tool\": \"email.send\",\n      \"arguments\": {\"to\": \"Priya Raman\", \"subject\": \"Q3 launch risks\", \"body\": \"Agenda: Q3 launch risks\"}\n    }\n  ]\n}"
+    },
+    {
+      "task_id": "tool-plan",
+      "task_title": "Plan a calendar and email workflow",
+      "category": "planning",
+      "difficulty": "medium",
+      "model": "grok-3-mini",
+      "latency_ms": 560.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 540,
+      "completion_tokens": 150,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000237,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"goal\": \"Schedule the Q3 launch risks meeting and email Priya Raman.\",\n  \"steps\": [\n    {\"tool\": \"contacts.lookup\", \"arguments\": {\"name\": \"Priya Raman\"}},\n    {\n      \"tool\": \"calendar.create_event\",\n      \"arguments\": {\"title\": \"Q3 launch risks\", \"duration_minutes\": 30}\n    },\n    {\n      \"tool\": \"email.send\",\n      \"arguments\": {\"to\": \"Priya Raman\", \"subject\": \"Q3 launch risks\"}\n    }\n  ]\n}"
+    },
+    {
+      "task_id": "lisbon-itinerary",
+      "task_title": "Plan a constrained Lisbon afternoon",
+      "category": "planning",
+      "difficulty": "hard",
+      "model": "grok-4",
+      "latency_ms": 2480.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 980,
+      "completion_tokens": 410,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.00909,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"city\": \"Lisbon\",\n  \"budget_usd\": 148,\n  \"lunch\": \"Vegetarian prato do dia in Baixa\",\n  \"transit\": \"walk+metro\",\n  \"dietary_notes\": \"No meat and no fish. Ask for vegetable stock in the soup.\"\n}"
+    },
+    {
+      "task_id": "lisbon-itinerary",
+      "task_title": "Plan a constrained Lisbon afternoon",
+      "category": "planning",
+      "difficulty": "hard",
+      "model": "grok-4-fast",
+      "latency_ms": 940.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 760,
+      "completion_tokens": 260,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000282,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": false,
+      "field_coverage": 1.0,
+      "passed": false,
+      "failure_reason": "'148' is not of type 'number'",
+      "error": null,
+      "response_text": "{\n  \"city\": \"Lisbon\",\n  \"budget_usd\": \"148\",\n  \"lunch\": \"Vegetarian prato do dia in Baixa\",\n  \"transit\": \"metro\",\n  \"dietary_notes\": \"Vegetarian. Avoid fish broth.\"\n}"
+    },
+    {
+      "task_id": "lisbon-itinerary",
+      "task_title": "Plan a constrained Lisbon afternoon",
+      "category": "planning",
+      "difficulty": "hard",
+      "model": "grok-3-mini",
+      "latency_ms": 610.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 560,
+      "completion_tokens": 40,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000188,
+      "price_is_default": false,
+      "parsed": false,
+      "schema_valid": false,
+      "field_coverage": 0.0,
+      "passed": false,
+      "failure_reason": "response is not JSON",
+      "error": null,
+      "response_text": "Spend the afternoon in Lisbon on foot, eat a vegetarian lunch in Baixa, and stay under 180 dollars."
+    },
+    {
+      "task_id": "runbook-trace",
+      "task_title": "Choose a runbook and cite evidence",
+      "category": "planning",
+      "difficulty": "hard",
+      "model": "grok-4",
+      "latency_ms": 2360.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 940,
+      "completion_tokens": 380,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.00852,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"goal\": \"Choose the runbook for a checkout error rate above 2 percent.\",\n  \"steps\": [\n    {\n      \"action\": \"Read the checkout error rate and the search latency.\",\n      \"observation\": \"Checkout errors are 6.4 percent and search p95 is 220 ms.\"\n    },\n    {\n      \"action\": \"Compare both runbooks with the status page.\",\n      \"observation\": \"The status page says the card gateway is degraded, which matches runbook A.\"\n    }\n  ],\n  \"decision\": \"Follow runbook A: page payments on-call and pause retries.\",\n  \"evidence\": [\n    \"Checkout error rate is 6.4%.\",\n    \"If the checkout error rate is above 2% and the status page blames the card gateway, follow the payments on-call and pause retries.\"\n  ]\n}"
+    },
+    {
+      "task_id": "runbook-trace",
+      "task_title": "Choose a runbook and cite evidence",
+      "category": "planning",
+      "difficulty": "hard",
+      "model": "grok-4-fast",
+      "latency_ms": 880.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 720,
+      "completion_tokens": 250,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000269,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": true,
+      "field_coverage": 1.0,
+      "passed": true,
+      "failure_reason": null,
+      "error": null,
+      "response_text": "{\n  \"goal\": \"Pick the on-call runbook for this checkout incident.\",\n  \"steps\": [\n    {\n      \"action\": \"Check search latency against runbook B.\",\n      \"observation\": \"Search p95 is 220 ms, under the 800 ms threshold.\"\n    },\n    {\n      \"action\": \"Check the checkout error rate against runbook A.\",\n      \"observation\": \"The error rate is 6.4 percent and the status page blames the card gateway.\"\n    }\n  ],\n  \"decision\": \"Follow runbook A and pause checkout retries.\",\n  \"evidence\": [\n    \"The status page says the card gateway is degraded.\"\n  ]\n}"
+    },
+    {
+      "task_id": "runbook-trace",
+      "task_title": "Choose a runbook and cite evidence",
+      "category": "planning",
+      "difficulty": "hard",
+      "model": "grok-3-mini",
+      "latency_ms": 530.0,
+      "latency_source": "scripted",
+      "prompt_tokens": 500,
+      "completion_tokens": 110,
+      "usage_estimated": false,
+      "estimated_cost_usd": 0.000205,
+      "price_is_default": false,
+      "parsed": true,
+      "schema_valid": false,
+      "field_coverage": 0.75,
+      "passed": false,
+      "failure_reason": "'evidence' is a required property",
+      "error": null,
+      "response_text": "{\n  \"goal\": \"Decide which runbook applies to the checkout errors.\",\n  \"steps\": [\n    {\n      \"action\": \"Read the checkout error rate.\",\n      \"observation\": \"The checkout error rate is 6.4 percent.\"\n    },\n    {\n      \"action\": \"Read the search latency.\",\n      \"observation\": \"Search p95 is 220 ms.\"\n    }\n  ],\n  \"decision\": \"Follow runbook A because checkout is the failing system.\"\n}"
+    }
+  ],
+  "aggregates": [
+    {
+      "model": "grok-4",
+      "category": null,
+      "trials": 6,
+      "passed": 6,
+      "pass_rate": 1.0,
+      "mean_field_coverage": 1.0,
+      "mean_latency_ms": 2020.0,
+      "mean_prompt_tokens": 815.0,
+      "mean_completion_tokens": 276.6666666666667,
+      "mean_cost_usd": 0.006595,
+      "total_cost_usd": 0.03957
+    },
+    {
+      "model": "grok-4-fast",
+      "category": null,
+      "trials": 6,
+      "passed": 5,
+      "pass_rate": 0.8333333333333334,
+      "mean_field_coverage": 1.0,
+      "mean_latency_ms": 758.3333333333334,
+      "mean_prompt_tokens": 636.6666666666666,
+      "mean_completion_tokens": 196.66666666666666,
+      "mean_cost_usd": 0.00022566666666666666,
+      "total_cost_usd": 0.001354
+    },
+    {
+      "model": "grok-3-mini",
+      "category": null,
+      "trials": 6,
+      "passed": 3,
+      "pass_rate": 0.5,
+      "mean_field_coverage": 0.75,
+      "mean_latency_ms": 491.6666666666667,
+      "mean_prompt_tokens": 483.3333333333333,
+      "mean_completion_tokens": 90.0,
+      "mean_cost_usd": 0.00018999999999999998,
+      "total_cost_usd": 0.00114
+    }
+  ],
+  "category_aggregates": {
+    "extraction": [
+      {
+        "model": "grok-4",
+        "category": "extraction",
+        "trials": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_field_coverage": 1.0,
+        "mean_latency_ms": 1680.0,
+        "mean_prompt_tokens": 640.0,
+        "mean_completion_tokens": 180.0,
+        "mean_cost_usd": 0.00462,
+        "total_cost_usd": 0.00462
+      },
+      {
+        "model": "grok-4-fast",
+        "category": "extraction",
+        "trials": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_field_coverage": 1.0,
+        "mean_latency_ms": 620.0,
+        "mean_prompt_tokens": 520.0,
+        "mean_completion_tokens": 140.0,
+        "mean_cost_usd": 0.000174,
+        "total_cost_usd": 0.000174
+      },
+      {
+        "model": "grok-3-mini",
+        "category": "extraction",
+        "trials": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_field_coverage": 1.0,
+        "mean_latency_ms": 410.0,
+        "mean_prompt_tokens": 400.0,
+        "mean_completion_tokens": 90.0,
+        "mean_cost_usd": 0.000165,
+        "total_cost_usd": 0.000165
+      }
+    ],
+    "classification": [
+      {
+        "model": "grok-4",
+        "category": "classification",
+        "trials": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_field_coverage": 1.0,
+        "mean_latency_ms": 1540.0,
+        "mean_prompt_tokens": 610.0,
+        "mean_completion_tokens": 160.0,
+        "mean_cost_usd": 0.00423,
+        "total_cost_usd": 0.00423
+      },
+      {
+        "model": "grok-4-fast",
+        "category": "classification",
+        "trials": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_field_coverage": 1.0,
+        "mean_latency_ms": 540.0,
+        "mean_prompt_tokens": 480.0,
+        "mean_completion_tokens": 120.0,
+        "mean_cost_usd": 0.000156,
+        "total_cost_usd": 0.000156
+      },
+      {
+        "model": "grok-3-mini",
+        "category": "classification",
+        "trials": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_field_coverage": 1.0,
+        "mean_latency_ms": 360.0,
+        "mean_prompt_tokens": 380.0,
+        "mean_completion_tokens": 80.0,
+        "mean_cost_usd": 0.000154,
+        "total_cost_usd": 0.000154
+      }
+    ],
+    "policy": [
+      {
+        "model": "grok-4",
+        "category": "policy",
+        "trials": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_field_coverage": 1.0,
+        "mean_latency_ms": 1920.0,
+        "mean_prompt_tokens": 820.0,
+        "mean_completion_tokens": 210.0,
+        "mean_cost_usd": 0.00561,
+        "total_cost_usd": 0.00561
+      },
+      {
+        "model": "grok-4-fast",
+        "category": "policy",
+        "trials": 1,
+        "passed": 1,
+        "pass_rate": 1.0,
+        "mean_field_coverage": 1.0,
+        "mean_latency_ms": 710.0,
+        "mean_prompt_tokens": 640.0,
+        "mean_completion_tokens": 170.0,
+        "mean_cost_usd": 0.000213,
+        "total_cost_usd": 0.000213
+      },
+      {
+        "model": "grok-3-mini",
+        "category": "policy",
+        "trials": 1,
+        "passed": 0,
+        "pass_rate": 0.0,
+        "mean_field_coverage": 0.75,
+        "mean_latency_ms": 480.0,
+        "mean_prompt_tokens": 520.0,
+        "mean_completion_tokens": 70.0,
+        "mean_cost_usd": 0.000191,
+        "total_cost_usd": 0.000191
+      }
+    ],
+    "planning": [
+      {
+        "model": "grok-4",
+        "category": "planning",
+        "trials": 3,
+        "passed": 3,
+        "pass_rate": 1.0,
+        "mean_field_coverage": 1.0,
+        "mean_latency_ms": 2326.6666666666665,
+        "mean_prompt_tokens": 940.0,
+        "mean_completion_tokens": 370.0,
+        "mean_cost_usd": 0.00837,
+        "total_cost_usd": 0.02511
+      },
+      {
+        "model": "grok-4-fast",
+        "category": "planning",
+        "trials": 3,
+        "passed": 2,
+        "pass_rate": 0.6666666666666666,
+        "mean_field_coverage": 1.0,
+        "mean_latency_ms": 893.3333333333334,
+        "mean_prompt_tokens": 726.6666666666666,
+        "mean_completion_tokens": 250.0,
+        "mean_cost_usd": 0.0002703333333333333,
+        "total_cost_usd": 0.000811
+      },
+      {
+        "model": "grok-3-mini",
+        "category": "planning",
+        "trials": 3,
+        "passed": 1,
+        "pass_rate": 0.3333333333333333,
+        "mean_field_coverage": 0.5833333333333334,
+        "mean_latency_ms": 566.6666666666666,
+        "mean_prompt_tokens": 533.3333333333334,
+        "mean_completion_tokens": 100.0,
+        "mean_cost_usd": 0.00020999999999999998,
+        "total_cost_usd": 0.0006299999999999999
+      }
+    ]
+  },
+  "routing": {
+    "balanced": {
+      "ok": true,
+      "chosen": "grok-4-fast",
+      "score": 0.8077401918613144,
+      "preset": "balanced",
+      "category": null,
+      "weights": {
+        "quality": 0.6,
+        "cost": 0.25,
+        "latency": 0.15
+      },
+      "formula": "score(m) = w_quality * pass_rate(m) + w_cost * (lowest_cost / cost(m)) + w_latency * (lowest_latency / latency(m))",
+      "scores": [
+        {
+          "model": "grok-4-fast",
+          "score": 0.8077401918613144,
+          "quality_score": 0.8333333333333334,
+          "cost_score": 0.8419497784342688,
+          "latency_score": 0.6483516483516484,
+          "pass_rate": 0.8333333333333334,
+          "mean_cost_usd": 0.00022566666666666666,
+          "mean_latency_ms": 758.3333333333334
+        },
+        {
+          "model": "grok-3-mini",
+          "score": 0.7000000000000001,
+          "quality_score": 0.5,
+          "cost_score": 1.0,
+          "latency_score": 1.0,
+          "pass_rate": 0.5,
+          "mean_cost_usd": 0.00018999999999999998,
+          "mean_latency_ms": 491.6666666666667
+        },
+        {
+          "model": "grok-4",
+          "score": 0.6437123270704629,
+          "quality_score": 1.0,
+          "cost_score": 0.028809704321455645,
+          "latency_score": 0.2433993399339934,
+          "pass_rate": 1.0,
+          "mean_cost_usd": 0.006595,
+          "mean_latency_ms": 2020.0
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    "quality": {
+      "ok": true,
+      "chosen": "grok-4",
+      "score": 0.8650509374288452,
+      "preset": "quality",
+      "category": null,
+      "weights": {
+        "quality": 0.85,
+        "cost": 0.1,
+        "latency": 0.05
+      },
+      "formula": "score(m) = w_quality * pass_rate(m) + w_cost * (lowest_cost / cost(m)) + w_latency * (lowest_latency / latency(m))",
+      "scores": [
+        {
+          "model": "grok-4",
+          "score": 0.8650509374288452,
+          "quality_score": 1.0,
+          "cost_score": 0.028809704321455645,
+          "latency_score": 0.2433993399339934,
+          "pass_rate": 1.0,
+          "mean_cost_usd": 0.006595,
+          "mean_latency_ms": 2020.0
+        },
+        {
+          "model": "grok-4-fast",
+          "score": 0.8249458935943427,
+          "quality_score": 0.8333333333333334,
+          "cost_score": 0.8419497784342688,
+          "latency_score": 0.6483516483516484,
+          "pass_rate": 0.8333333333333334,
+          "mean_cost_usd": 0.00022566666666666666,
+          "mean_latency_ms": 758.3333333333334
+        },
+        {
+          "model": "grok-3-mini",
+          "score": 0.5750000000000001,
+          "quality_score": 0.5,
+          "cost_score": 1.0,
+          "latency_score": 1.0,
+          "pass_rate": 0.5,
+          "mean_cost_usd": 0.00018999999999999998,
+          "mean_latency_ms": 491.6666666666667
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    "frugal": {
+      "ok": true,
+      "chosen": "grok-3-mini",
+      "score": 0.9249999999999999,
+      "preset": "frugal",
+      "category": null,
+      "weights": {
+        "quality": 0.15,
+        "cost": 0.7,
+        "latency": 0.15
+      },
+      "formula": "score(m) = w_quality * pass_rate(m) + w_cost * (lowest_cost / cost(m)) + w_latency * (lowest_latency / latency(m))",
+      "scores": [
+        {
+          "model": "grok-3-mini",
+          "score": 0.9249999999999999,
+          "quality_score": 0.5,
+          "cost_score": 1.0,
+          "latency_score": 1.0,
+          "pass_rate": 0.5,
+          "mean_cost_usd": 0.00018999999999999998,
+          "mean_latency_ms": 491.6666666666667
+        },
+        {
+          "model": "grok-4-fast",
+          "score": 0.8116175921567353,
+          "quality_score": 0.8333333333333334,
+          "cost_score": 0.8419497784342688,
+          "latency_score": 0.6483516483516484,
+          "pass_rate": 0.8333333333333334,
+          "mean_cost_usd": 0.00022566666666666666,
+          "mean_latency_ms": 758.3333333333334
+        },
+        {
+          "model": "grok-4",
+          "score": 0.20667669401511796,
+          "quality_score": 1.0,
+          "cost_score": 0.028809704321455645,
+          "latency_score": 0.2433993399339934,
+          "pass_rate": 1.0,
+          "mean_cost_usd": 0.006595,
+          "mean_latency_ms": 2020.0
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    "by_category": {
+      "extraction": {
+        "ok": true,
+        "chosen": "grok-3-mini",
+        "score": 1.0,
+        "preset": "balanced",
+        "category": "extraction",
+        "weights": {
+          "quality": 0.6,
+          "cost": 0.25,
+          "latency": 0.15
+        },
+        "formula": "score(m) = w_quality * pass_rate(m) + w_cost * (lowest_cost / cost(m)) + w_latency * (lowest_latency / latency(m))",
+        "scores": [
+          {
+            "model": "grok-3-mini",
+            "score": 1.0,
+            "quality_score": 1.0,
+            "cost_score": 1.0,
+            "latency_score": 1.0,
+            "pass_rate": 1.0,
+            "mean_cost_usd": 0.000165,
+            "mean_latency_ms": 410.0
+          },
+          {
+            "model": "grok-4-fast",
+            "score": 0.9362625139043381,
+            "quality_score": 1.0,
+            "cost_score": 0.9482758620689655,
+            "latency_score": 0.6612903225806451,
+            "pass_rate": 1.0,
+            "mean_cost_usd": 0.000174,
+            "mean_latency_ms": 620.0
+          },
+          {
+            "model": "grok-4",
+            "score": 0.6455357142857142,
+            "quality_score": 1.0,
+            "cost_score": 0.03571428571428571,
+            "latency_score": 0.24404761904761904,
+            "pass_rate": 1.0,
+            "mean_cost_usd": 0.00462,
+            "mean_latency_ms": 1680.0
+          }
+        ],
+        "rejected": [],
+        "error": null
+      },
+      "classification": {
+        "ok": true,
+        "chosen": "grok-3-mini",
+        "score": 1.0,
+        "preset": "balanced",
+        "category": "classification",
+        "weights": {
+          "quality": 0.6,
+          "cost": 0.25,
+          "latency": 0.15
+        },
+        "formula": "score(m) = w_quality * pass_rate(m) + w_cost * (lowest_cost / cost(m)) + w_latency * (lowest_latency / latency(m))",
+        "scores": [
+          {
+            "model": "grok-3-mini",
+            "score": 1.0,
+            "quality_score": 1.0,
+            "cost_score": 1.0,
+            "latency_score": 1.0,
+            "pass_rate": 1.0,
+            "mean_cost_usd": 0.000154,
+            "mean_latency_ms": 360.0
+          },
+          {
+            "model": "grok-4-fast",
+            "score": 0.9467948717948718,
+            "quality_score": 1.0,
+            "cost_score": 0.9871794871794872,
+            "latency_score": 0.6666666666666666,
+            "pass_rate": 1.0,
+            "mean_cost_usd": 0.000156,
+            "mean_latency_ms": 540.0
+          },
+          {
+            "model": "grok-4",
+            "score": 0.6441665899112707,
+            "quality_score": 1.0,
+            "cost_score": 0.03640661938534279,
+            "latency_score": 0.23376623376623376,
+            "pass_rate": 1.0,
+            "mean_cost_usd": 0.00423,
+            "mean_latency_ms": 1540.0
+          }
+        ],
+        "rejected": [],
+        "error": null
+      },
+      "policy": {
+        "ok": true,
+        "chosen": "grok-4-fast",
+        "score": 0.9255868544600939,
+        "preset": "balanced",
+        "category": "policy",
+        "weights": {
+          "quality": 0.6,
+          "cost": 0.25,
+          "latency": 0.15
+        },
+        "formula": "score(m) = w_quality * pass_rate(m) + w_cost * (lowest_cost / cost(m)) + w_latency * (lowest_latency / latency(m))",
+        "scores": [
+          {
+            "model": "grok-4-fast",
+            "score": 0.9255868544600939,
+            "quality_score": 1.0,
+            "cost_score": 0.8967136150234742,
+            "latency_score": 0.676056338028169,
+            "pass_rate": 1.0,
+            "mean_cost_usd": 0.000213,
+            "mean_latency_ms": 710.0
+          },
+          {
+            "model": "grok-4",
+            "score": 0.6460115864527629,
+            "quality_score": 1.0,
+            "cost_score": 0.03404634581105169,
+            "latency_score": 0.25,
+            "pass_rate": 1.0,
+            "mean_cost_usd": 0.00561,
+            "mean_latency_ms": 1920.0
+          },
+          {
+            "model": "grok-3-mini",
+            "score": 0.4,
+            "quality_score": 0.0,
+            "cost_score": 1.0,
+            "latency_score": 1.0,
+            "pass_rate": 0.0,
+            "mean_cost_usd": 0.000191,
+            "mean_latency_ms": 480.0
+          }
+        ],
+        "rejected": [],
+        "error": null
+      },
+      "planning": {
+        "ok": true,
+        "chosen": "grok-4-fast",
+        "score": 0.6893539393047095,
+        "preset": "balanced",
+        "category": "planning",
+        "weights": {
+          "quality": 0.6,
+          "cost": 0.25,
+          "latency": 0.15
+        },
+        "formula": "score(m) = w_quality * pass_rate(m) + w_cost * (lowest_cost / cost(m)) + w_latency * (lowest_latency / latency(m))",
+        "scores": [
+          {
+            "model": "grok-4-fast",
+            "score": 0.6893539393047095,
+            "quality_score": 0.6666666666666666,
+            "cost_score": 0.7768187422934648,
+            "latency_score": 0.6343283582089552,
+            "pass_rate": 0.6666666666666666,
+            "mean_cost_usd": 0.0002703333333333333,
+            "mean_latency_ms": 893.3333333333334
+          },
+          {
+            "model": "grok-4",
+            "score": 0.64280535272309,
+            "quality_score": 1.0,
+            "cost_score": 0.025089605734767022,
+            "latency_score": 0.24355300859598855,
+            "pass_rate": 1.0,
+            "mean_cost_usd": 0.00837,
+            "mean_latency_ms": 2326.6666666666665
+          },
+          {
+            "model": "grok-3-mini",
+            "score": 0.6,
+            "quality_score": 0.3333333333333333,
+            "cost_score": 1.0,
+            "latency_score": 1.0,
+            "pass_rate": 0.3333333333333333,
+            "mean_cost_usd": 0.00020999999999999998,
+            "mean_latency_ms": 566.6666666666666
+          }
+        ],
+        "rejected": [],
+        "error": null
+      }
+    }
+  }
+}
