@@ -1,0 +1,292 @@
+# Deterministic replies for the offline demo.
+# Keyed by model id and task id. Latency and token counts are scripted.
+# They are not measurements of api.x.ai.
+#
+# Intentional failures:
+# - grok-4-fast / lisbon-itinerary: budget_usd is a string, so the schema fails.
+# - grok-3-mini / refund-policy: policy_clause is missing.
+# - grok-3-mini / lisbon-itinerary: prose, no JSON.
+# - grok-3-mini / runbook-trace: evidence is missing.
+# grok-4-fast ticket-extract is wrapped in a json fence, and grok-3-mini
+# incident-triage has a preamble, so the extractor is part of the demo.
+
+model_order:
+  - grok-4
+  - grok-4-fast
+  - grok-3-mini
+
+models:
+  grok-4:
+    ticket-extract:
+      latency_ms: 1680
+      prompt_tokens: 640
+      completion_tokens: 180
+      content: |
+        {
+          "customer_name": "Mei Chen",
+          "order_id": "A1029",
+          "product": "Fieldbook 14",
+          "request": "Ship a replacement laptop",
+          "sentiment": "frustrated"
+        }
+    incident-triage:
+      latency_ms: 1540
+      prompt_tokens: 610
+      completion_tokens: 160
+      content: |
+        {
+          "severity": "high",
+          "team": "payments",
+          "customer_impact": true,
+          "summary": "EU card checkouts are failing because the card gateway is returning HTTP 402."
+        }
+    refund-policy:
+      latency_ms: 1920
+      prompt_tokens: 820
+      completion_tokens: 210
+      content: |
+        {
+          "eligible": false,
+          "reason": "The digital pack was downloaded and opened, and the files were not damaged.",
+          "policy_clause": "Digital downloads are not refundable once the file has been downloaded.",
+          "next_action": "deny"
+        }
+    tool-plan:
+      latency_ms: 2140
+      prompt_tokens: 900
+      completion_tokens: 320
+      content: |
+        {
+          "goal": "Schedule Priya Raman and email her the Q3 launch risks agenda.",
+          "steps": [
+            {"tool": "contacts.lookup", "arguments": {"name": "Priya Raman"}},
+            {
+              "tool": "calendar.create_event",
+              "arguments": {
+                "title": "Q3 launch risks",
+                "start": "2026-04-16T15:00:00Z",
+                "duration_minutes": 30,
+                "attendee": "Priya Raman"
+              }
+            },
+            {
+              "tool": "email.send",
+              "arguments": {
+                "to": "Priya Raman",
+                "subject": "Q3 launch risks",
+                "body": "Agenda: Q3 launch risks"
+              }
+            }
+          ]
+        }
+    lisbon-itinerary:
+      latency_ms: 2480
+      prompt_tokens: 980
+      completion_tokens: 410
+      content: |
+        {
+          "city": "Lisbon",
+          "budget_usd": 148,
+          "lunch": "Vegetarian prato do dia in Baixa",
+          "transit": "walk+metro",
+          "dietary_notes": "No meat and no fish. Ask for vegetable stock in the soup."
+        }
+    runbook-trace:
+      latency_ms: 2360
+      prompt_tokens: 940
+      completion_tokens: 380
+      content: |
+        {
+          "goal": "Choose the runbook for a checkout error rate above 2 percent.",
+          "steps": [
+            {
+              "action": "Read the checkout error rate and the search latency.",
+              "observation": "Checkout errors are 6.4 percent and search p95 is 220 ms."
+            },
+            {
+              "action": "Compare both runbooks with the status page.",
+              "observation": "The status page says the card gateway is degraded, which matches runbook A."
+            }
+          ],
+          "decision": "Follow runbook A: page payments on-call and pause retries.",
+          "evidence": [
+            "Checkout error rate is 6.4%.",
+            "If the checkout error rate is above 2% and the status page blames the card gateway, follow the payments on-call and pause retries."
+          ]
+        }
+
+  grok-4-fast:
+    ticket-extract:
+      latency_ms: 620
+      prompt_tokens: 520
+      completion_tokens: 140
+      presentation: fence
+      content: |
+        {
+          "customer_name": "Mei Chen",
+          "order_id": "A1029",
+          "product": "Fieldbook 14",
+          "request": "Ship a replacement laptop",
+          "sentiment": "frustrated"
+        }
+    incident-triage:
+      latency_ms: 540
+      prompt_tokens: 480
+      completion_tokens: 120
+      content: |
+        {
+          "severity": "high",
+          "team": "payments",
+          "customer_impact": true,
+          "summary": "EU card checkouts are failing because the card gateway is returning HTTP 402."
+        }
+    refund-policy:
+      latency_ms: 710
+      prompt_tokens: 640
+      completion_tokens: 170
+      content: |
+        {
+          "eligible": false,
+          "reason": "The presets were downloaded and opened, so the digital-download rule applies.",
+          "policy_clause": "Digital downloads are not refundable once the file has been downloaded.",
+          "next_action": "deny"
+        }
+    tool-plan:
+      latency_ms: 860
+      prompt_tokens: 700
+      completion_tokens: 240
+      content: |
+        {
+          "goal": "Book Priya Raman for 30 minutes and send the agenda.",
+          "steps": [
+            {"tool": "contacts.lookup", "arguments": {"name": "Priya Raman"}},
+            {
+              "tool": "calendar.create_event",
+              "arguments": {
+                "title": "Q3 launch risks",
+                "start": "2026-04-16T15:00:00Z",
+                "duration_minutes": 30
+              }
+            },
+            {
+              "tool": "email.send",
+              "arguments": {"to": "Priya Raman", "subject": "Q3 launch risks", "body": "Agenda: Q3 launch risks"}
+            }
+          ]
+        }
+    lisbon-itinerary:
+      latency_ms: 940
+      prompt_tokens: 760
+      completion_tokens: 260
+      content: |
+        {
+          "city": "Lisbon",
+          "budget_usd": "148",
+          "lunch": "Vegetarian prato do dia in Baixa",
+          "transit": "metro",
+          "dietary_notes": "Vegetarian. Avoid fish broth."
+        }
+    runbook-trace:
+      latency_ms: 880
+      prompt_tokens: 720
+      completion_tokens: 250
+      content: |
+        {
+          "goal": "Pick the on-call runbook for this checkout incident.",
+          "steps": [
+            {
+              "action": "Check search latency against runbook B.",
+              "observation": "Search p95 is 220 ms, under the 800 ms threshold."
+            },
+            {
+              "action": "Check the checkout error rate against runbook A.",
+              "observation": "The error rate is 6.4 percent and the status page blames the card gateway."
+            }
+          ],
+          "decision": "Follow runbook A and pause checkout retries.",
+          "evidence": [
+            "The status page says the card gateway is degraded."
+          ]
+        }
+
+  grok-3-mini:
+    ticket-extract:
+      latency_ms: 410
+      prompt_tokens: 400
+      completion_tokens: 90
+      content: |
+        {
+          "customer_name": "Mei Chen",
+          "order_id": "A1029",
+          "product": "Fieldbook 14",
+          "request": "Ship a replacement laptop",
+          "sentiment": "frustrated"
+        }
+    incident-triage:
+      latency_ms: 360
+      prompt_tokens: 380
+      completion_tokens: 80
+      presentation: preamble
+      preamble: "Triage result:"
+      content: |
+        {
+          "severity": "high",
+          "team": "payments",
+          "customer_impact": true,
+          "summary": "Card checkouts are failing at the payments gateway."
+        }
+    refund-policy:
+      latency_ms: 480
+      prompt_tokens: 520
+      completion_tokens: 70
+      content: |
+        {
+          "eligible": false,
+          "reason": "The presets were already downloaded and opened.",
+          "next_action": "deny"
+        }
+    tool-plan:
+      latency_ms: 560
+      prompt_tokens: 540
+      completion_tokens: 150
+      content: |
+        {
+          "goal": "Schedule the Q3 launch risks meeting and email Priya Raman.",
+          "steps": [
+            {"tool": "contacts.lookup", "arguments": {"name": "Priya Raman"}},
+            {
+              "tool": "calendar.create_event",
+              "arguments": {"title": "Q3 launch risks", "duration_minutes": 30}
+            },
+            {
+              "tool": "email.send",
+              "arguments": {"to": "Priya Raman", "subject": "Q3 launch risks"}
+            }
+          ]
+        }
+    lisbon-itinerary:
+      latency_ms: 610
+      prompt_tokens: 560
+      completion_tokens: 40
+      presentation: prose
+      content: |
+        Spend the afternoon in Lisbon on foot, eat a vegetarian lunch in Baixa, and stay under 180 dollars.
+    runbook-trace:
+      latency_ms: 530
+      prompt_tokens: 500
+      completion_tokens: 110
+      content: |
+        {
+          "goal": "Decide which runbook applies to the checkout errors.",
+          "steps": [
+            {
+              "action": "Read the checkout error rate.",
+              "observation": "The checkout error rate is 6.4 percent."
+            },
+            {
+              "action": "Read the search latency.",
+              "observation": "Search p95 is 220 ms."
+            }
+          ],
+          "decision": "Follow runbook A because checkout is the failing system."
+        }
